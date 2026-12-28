@@ -1,0 +1,40 @@
+name: Scheduled ETL Pipeline
+
+on:
+  schedule:
+    # Runs every 6 hours automatically (UTC)
+    - cron: '0 */6 * * *'
+  workflow_dispatch: # Allows manual trigger from GitHub Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  run-etl:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run ETL Pipeline
+        run: |
+          python main.py
+
+      - name: Commit updated database and logs (if tracked)
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f data/tracker.db logs/pipeline.log || true
+          git diff --staged --quiet || git commit -m "chore: automated ETL data update"
+          git push
