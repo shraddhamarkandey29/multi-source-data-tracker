@@ -1,5 +1,9 @@
 # Multi-Source API Data Pipeline & Tracker
+## Live Demo
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://multi-source-data-tracker-7bmsaeovuza5vcsyajvujm.streamlit.app)
 
+- **Live Dashboard:** [Open Multi-Source Data Tracker](https://multi-source-data-tracker-7bmsaeovuza5vcsyajvujm.streamlit.app)
+- **Automated Pipeline:** Runs every 6 hours via GitHub Actions (`.github/workflows/pipeline.yml`)
 A modular, production-style Python ETL pipeline that extracts live Weather and Cryptocurrency market data from public REST APIs, transforms and validates the records using Pandas, and loads historical snapshots into a SQLite database with structured logging.
 
 ## Architecture
