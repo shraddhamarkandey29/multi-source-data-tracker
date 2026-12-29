@@ -22,3 +22,15 @@
 2026-12-28 22:10:23 | INFO     | src.load | Database initialized at data/tracker.db
 2026-12-28 22:10:23 | INFO     | src.load | Loaded 2 rows into table 'market_logs'.
 2026-12-28 22:10:23 | INFO     | __main__ | === Pipeline Completed Successfully ===
+2026-12-29 06:32:27 | INFO     | __main__ | === Starting Multi-Source ETL Pipeline ===
+2026-12-29 06:32:27 | INFO     | src.extract_weather | Fetching weather data for Indore...
+2026-12-29 06:32:27 | INFO     | src.extract_weather | Successfully fetched weather for Indore: 24.6°C
+2026-12-29 06:32:27 | INFO     | src.extract_market | Fetching market prices for: bitcoin,ethereum...
+2026-12-29 06:32:28 | INFO     | src.extract_market | Successfully fetched 2 market records.
+2026-12-29 06:32:28 | INFO     | src.transform | Transformed 1 weather records.
+2026-12-29 06:32:28 | INFO     | src.transform | Transformed 2 market records.
+2026-12-29 06:32:28 | INFO     | src.load | Database initialized at data/tracker.db
+2026-12-29 06:32:28 | INFO     | src.load | Loaded 1 rows into table 'weather_logs'.
+2026-12-29 06:32:28 | INFO     | src.load | Database initialized at data/tracker.db
+2026-12-29 06:32:28 | INFO     | src.load | Loaded 2 rows into table 'market_logs'.
+2026-12-29 06:32:28 | INFO     | __main__ | === Pipeline Completed Successfully ===
